@@ -27,7 +27,7 @@ class RecalledMessage {
 ///   vectors: InMemoryVectorStore(),
 /// );
 ///
-/// final agent = GenesisAgent(provider: provider, memory: memory);
+/// final agent = AgenticAgent(provider: provider, memory: memory);
 /// // ...many turns later:
 /// final related = await memory.recall('default', 'my dietary preferences');
 /// ```

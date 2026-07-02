@@ -29,7 +29,7 @@ final memory = SemanticMemory(
   vectors: InMemoryVectorStore(),
 );
 
-final agent = GenesisAgent(
+final agent = AgenticAgent(
   provider: GeminiProvider(apiKey: 'YOUR_KEY'),
   memory: memory, // drop-in MemoryStore — nothing else changes
 );

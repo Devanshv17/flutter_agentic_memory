@@ -18,7 +18,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_agentic: ^1.0.0
+  flutter_agentic: ^2.0.0
   http: ^1.4.0
   hive: ^2.2.3
   hive_flutter: ^1.1.0

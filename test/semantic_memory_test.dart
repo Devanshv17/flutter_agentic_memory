@@ -131,8 +131,8 @@ void main() {
     },
   );
 
-  test('works end-to-end as a GenesisAgent memory store', () async {
-    final agent = GenesisAgent(
+  test('works end-to-end as a AgenticAgent memory store', () async {
+    final agent = AgenticAgent(
       provider: _EchoProvider(),
       memory: memory,
       sessionId: 'chat',
@@ -150,7 +150,7 @@ class _EchoProvider implements LlmProvider {
   @override
   Future<ProviderResult> complete({
     required List<Message> messages,
-    List<GenesisTool> tools = const [],
+    List<AgenticTool> tools = const [],
     double temperature = 0.7,
   }) async => TextResult('ok, noted');
 

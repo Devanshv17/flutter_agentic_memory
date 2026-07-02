@@ -9,7 +9,7 @@ Future<void> main() async {
     vectors: InMemoryVectorStore(), // or: await HiveVectorStore.open('mem')
   );
 
-  final agent = GenesisAgent(
+  final agent = AgenticAgent(
     provider: GeminiProvider(apiKey: 'YOUR_GEMINI_API_KEY'),
     memory: memory,
     sessionId: 'user_42',
