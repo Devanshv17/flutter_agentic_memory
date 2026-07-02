@@ -5,6 +5,8 @@
 
 **Give your Flutter AI agent long-term memory.** Embeddings (Gemini, OpenAI, or your own), on-device vector search with cosine similarity, persistent storage via Hive, and a drop-in `SemanticMemory` store for [flutter_agentic](https://pub.dev/packages/flutter_agentic) agents that recalls past conversation by *meaning*, not just recency.
 
+👉 **[View on pub.dev](https://pub.dev/packages/flutter_agentic_memory)** · [API docs](https://pub.dev/documentation/flutter_agentic_memory/latest/) · [GitHub](https://github.com/Devanshv17/flutter_agentic_memory)
+
 Part of the **flutter_agentic** family: [flutter_agentic](https://pub.dev/packages/flutter_agentic) (core SDK) · [flutter_agentic_graph](https://pub.dev/packages/flutter_agentic_graph) · [flutter_agentic_ui](https://pub.dev/packages/flutter_agentic_ui) · [flutter_agentic_tools](https://pub.dev/packages/flutter_agentic_tools)
 
 ---
@@ -13,7 +15,7 @@ Part of the **flutter_agentic** family: [flutter_agentic](https://pub.dev/packag
 
 ```yaml
 dependencies:
-  flutter_agentic_memory: ^0.1.0
+  flutter_agentic_memory: ^0.1.1
 ```
 
 ## Quick start — agent that remembers
