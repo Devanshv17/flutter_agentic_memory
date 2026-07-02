@@ -1,6 +1,6 @@
 name: flutter_agentic_memory
 description: Semantic memory for Flutter AI agents — embeddings, on-device vector search, and long-term recall that plugs into flutter_agentic.
-version: 0.1.1
+version: 0.2.0
 homepage: https://github.com/Devanshv17/flutter_agentic_memory
 repository: https://github.com/Devanshv17/flutter_agentic_memory
 issue_tracker: https://github.com/Devanshv17/flutter_agentic_memory/issues
