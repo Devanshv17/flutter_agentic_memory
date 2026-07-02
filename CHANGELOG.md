@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] — 2026-07-02
+
+- Security hardening: the Gemini API key is now sent in the `x-goog-api-key` header instead of the URL query string, so it can no longer leak into request logs.
+- Formatted with `dart format` for full pub.dev static-analysis score.
+
 ## [0.1.0] — 2026-07-02
 
 Initial release.

@@ -29,9 +29,8 @@ class HiveVectorStore implements VectorStore {
       _box.put(record.id, jsonEncode(record.toJson()));
 
   @override
-  Future<void> addAll(List<VectorRecord> records) => _box.putAll({
-        for (final r in records) r.id: jsonEncode(r.toJson()),
-      });
+  Future<void> addAll(List<VectorRecord> records) =>
+      _box.putAll({for (final r in records) r.id: jsonEncode(r.toJson())});
 
   @override
   Future<List<VectorSearchResult>> search(
@@ -41,9 +40,15 @@ class HiveVectorStore implements VectorStore {
     Map<String, dynamic>? filter,
   }) async {
     final records = _box.values.map(
-        (s) => VectorRecord.fromJson(jsonDecode(s) as Map<String, dynamic>));
-    return searchRecords(records, queryEmbedding,
-        topK: topK, minScore: minScore, filter: filter);
+      (s) => VectorRecord.fromJson(jsonDecode(s) as Map<String, dynamic>),
+    );
+    return searchRecords(
+      records,
+      queryEmbedding,
+      topK: topK,
+      minScore: minScore,
+      filter: filter,
+    );
   }
 
   @override
@@ -61,7 +66,8 @@ class HiveVectorStore implements VectorStore {
     final doomed = <dynamic>[];
     for (final key in _box.keys) {
       final record = VectorRecord.fromJson(
-          jsonDecode(_box.get(key)!) as Map<String, dynamic>);
+        jsonDecode(_box.get(key)!) as Map<String, dynamic>,
+      );
       if (test(record)) doomed.add(key);
     }
     await _box.deleteAll(doomed);

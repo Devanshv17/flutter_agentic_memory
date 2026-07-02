@@ -1,9 +1,17 @@
 import 'package:flutter_agentic_memory/flutter_agentic_memory.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-VectorRecord rec(String id, List<double> e,
-        {String text = '', Map<String, dynamic> meta = const {}}) =>
-    VectorRecord(id: id, text: text.isEmpty ? id : text, embedding: e, metadata: meta);
+VectorRecord rec(
+  String id,
+  List<double> e, {
+  String text = '',
+  Map<String, dynamic> meta = const {},
+}) => VectorRecord(
+  id: id,
+  text: text.isEmpty ? id : text,
+  embedding: e,
+  metadata: meta,
+);
 
 void main() {
   group('cosineSimilarity', () {
@@ -28,7 +36,10 @@ void main() {
 
     test('add / get / count / delete / clear', () async {
       await store.add(rec('a', [1, 0]));
-      await store.addAll([rec('b', [0, 1]), rec('c', [1, 1])]);
+      await store.addAll([
+        rec('b', [0, 1]),
+        rec('c', [1, 1]),
+      ]);
       expect(await store.count(), 3);
       expect((await store.get('a'))!.id, 'a');
       await store.delete('b');
@@ -56,7 +67,10 @@ void main() {
     });
 
     test('minScore filters weak matches', () async {
-      await store.addAll([rec('good', [1, 0]), rec('bad', [0, 1])]);
+      await store.addAll([
+        rec('good', [1, 0]),
+        rec('bad', [0, 1]),
+      ]);
       final results = await store.search([1, 0], minScore: 0.5);
       expect(results.map((r) => r.record.id), ['good']);
     });

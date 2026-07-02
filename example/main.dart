@@ -25,7 +25,9 @@ Future<void> main() async {
   }
 
   // Build a prompt window: recent tail + relevant older messages.
-  final context =
-      await memory.buildContext('user_42', 'what should I eat tonight?');
+  final context = await memory.buildContext(
+    'user_42',
+    'what should I eat tonight?',
+  );
   print('Context window: ${context.length} messages');
 }

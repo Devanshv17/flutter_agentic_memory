@@ -14,8 +14,7 @@ class FakeEmbedder extends EmbeddingProvider {
   Future<List<double>> embed(String text) async {
     calls++;
     final t = text.toLowerCase();
-    double axis(List<String> words) =>
-        words.any(t.contains) ? 1.0 : 0.0;
+    double axis(List<String> words) => words.any(t.contains) ? 1.0 : 0.0;
     final v = [
       axis(['food', 'pizza', 'vegetarian', 'eat']),
       axis(['code', 'flutter', 'dart', 'bug']),
@@ -35,17 +34,22 @@ void main() {
     memory = SemanticMemory(embedder: embedder, vectors: InMemoryVectorStore());
   });
 
-  test('append stores chronologically and embeds user/assistant messages',
-      () async {
-    await memory.append('s', Message.user('I am vegetarian'));
-    await memory.append('s', Message.assistant('Noted, no meat.'));
-    await memory.append('s', Message.system('You are helpful')); // not embedded
-    await memory.append('s', Message.tool('calc', '{"x":1}')); // not embedded
+  test(
+    'append stores chronologically and embeds user/assistant messages',
+    () async {
+      await memory.append('s', Message.user('I am vegetarian'));
+      await memory.append('s', Message.assistant('Noted, no meat.'));
+      await memory.append(
+        's',
+        Message.system('You are helpful'),
+      ); // not embedded
+      await memory.append('s', Message.tool('calc', '{"x":1}')); // not embedded
 
-    final history = await memory.load('s');
-    expect(history.length, 4);
-    expect(embedder.calls, 2);
-  });
+      final history = await memory.load('s');
+      expect(history.length, 4);
+      expect(embedder.calls, 2);
+    },
+  );
 
   test('recall finds semantically related messages, best first', () async {
     await memory.append('s', Message.user('I am vegetarian and love pizza'));
@@ -93,32 +97,39 @@ void main() {
     expect(embedder.calls, 0);
   });
 
-  test('buildContext returns recent tail plus relevant older messages',
-      () async {
-    // Old, semantically relevant message…
-    await memory.append('s', Message.user('Remember: I am vegetarian'));
-    // …buried under unrelated turns.
-    for (var i = 0; i < 6; i++) {
-      await memory.append('s', Message.user('Flutter bug number $i in code'));
-    }
+  test(
+    'buildContext returns recent tail plus relevant older messages',
+    () async {
+      // Old, semantically relevant message…
+      await memory.append('s', Message.user('Remember: I am vegetarian'));
+      // …buried under unrelated turns.
+      for (var i = 0; i < 6; i++) {
+        await memory.append('s', Message.user('Flutter bug number $i in code'));
+      }
 
-    final context = await memory.buildContext('s', 'suggest food for dinner',
-        recentCount: 4, relevantCount: 2);
+      final context = await memory.buildContext(
+        's',
+        'suggest food for dinner',
+        recentCount: 4,
+        relevantCount: 2,
+      );
 
-    // Relevant old message surfaced, placed before the recent window.
-    expect(context.first.content, contains('vegetarian'));
-    // Recent window preserved at the end.
-    expect(context.last.content, contains('number 5'));
-    expect(context.length, 5);
-  });
+      // Relevant old message surfaced, placed before the recent window.
+      expect(context.first.content, contains('vegetarian'));
+      // Recent window preserved at the end.
+      expect(context.last.content, contains('number 5'));
+      expect(context.length, 5);
+    },
+  );
 
-  test('buildContext does not duplicate messages already in the window',
-      () async {
-    await memory.append('s', Message.user('I love pizza'));
-    final context =
-        await memory.buildContext('s', 'pizza', recentCount: 5);
-    expect(context.length, 1);
-  });
+  test(
+    'buildContext does not duplicate messages already in the window',
+    () async {
+      await memory.append('s', Message.user('I love pizza'));
+      final context = await memory.buildContext('s', 'pizza', recentCount: 5);
+      expect(context.length, 1);
+    },
+  );
 
   test('works end-to-end as a GenesisAgent memory store', () async {
     final agent = GenesisAgent(
@@ -141,8 +152,7 @@ class _EchoProvider implements LlmProvider {
     required List<Message> messages,
     List<GenesisTool> tools = const [],
     double temperature = 0.7,
-  }) async =>
-      TextResult('ok, noted');
+  }) async => TextResult('ok, noted');
 
   @override
   Stream<String> stream({

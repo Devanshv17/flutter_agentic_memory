@@ -17,22 +17,21 @@ class VectorRecord {
   }) : createdAt = createdAt ?? DateTime.now();
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'text': text,
-        'embedding': embedding,
-        'metadata': metadata,
-        'createdAt': createdAt.toIso8601String(),
-      };
+    'id': id,
+    'text': text,
+    'embedding': embedding,
+    'metadata': metadata,
+    'createdAt': createdAt.toIso8601String(),
+  };
 
   factory VectorRecord.fromJson(Map<String, dynamic> json) => VectorRecord(
-        id: json['id'] as String,
-        text: json['text'] as String,
-        embedding: (json['embedding'] as List)
-            .map((e) => (e as num).toDouble())
-            .toList(),
-        metadata: Map<String, dynamic>.from(json['metadata'] as Map? ?? {}),
-        createdAt: DateTime.parse(json['createdAt'] as String),
-      );
+    id: json['id'] as String,
+    text: json['text'] as String,
+    embedding:
+        (json['embedding'] as List).map((e) => (e as num).toDouble()).toList(),
+    metadata: Map<String, dynamic>.from(json['metadata'] as Map? ?? {}),
+    createdAt: DateTime.parse(json['createdAt'] as String),
+  );
 }
 
 /// A record with its similarity score for one query.
@@ -101,8 +100,13 @@ class InMemoryVectorStore implements VectorStore {
     double minScore = -1.0,
     Map<String, dynamic>? filter,
   }) async {
-    return searchRecords(_records.values, queryEmbedding,
-        topK: topK, minScore: minScore, filter: filter);
+    return searchRecords(
+      _records.values,
+      queryEmbedding,
+      topK: topK,
+      minScore: minScore,
+      filter: filter,
+    );
   }
 
   @override

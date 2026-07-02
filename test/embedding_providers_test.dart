@@ -16,12 +16,13 @@ void main() {
         final body = jsonDecode(request.body) as Map<String, dynamic>;
         expect(body['content']['parts'][0]['text'], 'hello');
         return http.Response(
-            jsonEncode({
-              'embedding': {
-                'values': [0.1, 0.2, 0.3]
-              }
-            }),
-            200);
+          jsonEncode({
+            'embedding': {
+              'values': [0.1, 0.2, 0.3],
+            },
+          }),
+          200,
+        );
       });
       final provider = GeminiEmbeddingProvider(apiKey: 'k', client: client);
       expect(await provider.embed('hello'), [0.1, 0.2, 0.3]);
@@ -32,22 +33,23 @@ void main() {
       final client = MockClient((request) async {
         expect(request.url.path, contains('batchEmbedContents'));
         return http.Response(
-            jsonEncode({
-              'embeddings': [
-                {
-                  'values': [1.0]
-                },
-                {
-                  'values': [2.0]
-                },
-              ]
-            }),
-            200);
+          jsonEncode({
+            'embeddings': [
+              {
+                'values': [1.0],
+              },
+              {
+                'values': [2.0],
+              },
+            ],
+          }),
+          200,
+        );
       });
       final provider = GeminiEmbeddingProvider(apiKey: 'k', client: client);
       expect(await provider.embedBatch(['a', 'b']), [
         [1.0],
-        [2.0]
+        [2.0],
       ]);
     });
 
@@ -62,8 +64,13 @@ void main() {
       final provider = GeminiEmbeddingProvider(apiKey: 'k', client: client);
       expect(
         () => provider.embed('x'),
-        throwsA(isA<EmbeddingException>()
-            .having((e) => e.statusCode, 'statusCode', 429)),
+        throwsA(
+          isA<EmbeddingException>().having(
+            (e) => e.statusCode,
+            'statusCode',
+            429,
+          ),
+        ),
       );
     });
   });
@@ -74,39 +81,46 @@ void main() {
         expect(request.headers['Authorization'], 'Bearer sk-test');
         expect(request.url.toString(), 'https://api.openai.com/v1/embeddings');
         return http.Response(
-            jsonEncode({
-              'data': [
-                {
-                  'index': 0,
-                  'embedding': [0.5, 0.6]
-                }
-              ]
-            }),
-            200);
+          jsonEncode({
+            'data': [
+              {
+                'index': 0,
+                'embedding': [0.5, 0.6],
+              },
+            ],
+          }),
+          200,
+        );
       });
-      final provider = OpenAIEmbeddingProvider(apiKey: 'sk-test', client: client);
+      final provider = OpenAIEmbeddingProvider(
+        apiKey: 'sk-test',
+        client: client,
+      );
       expect(await provider.embed('hi'), [0.5, 0.6]);
     });
 
     test('embedBatch sorts results by index', () async {
-      final client = MockClient((_) async => http.Response(
+      final client = MockClient(
+        (_) async => http.Response(
           jsonEncode({
             'data': [
               {
                 'index': 1,
-                'embedding': [2.0]
+                'embedding': [2.0],
               },
               {
                 'index': 0,
-                'embedding': [1.0]
+                'embedding': [1.0],
               },
-            ]
+            ],
           }),
-          200));
+          200,
+        ),
+      );
       final provider = OpenAIEmbeddingProvider(apiKey: 'k', client: client);
       expect(await provider.embedBatch(['a', 'b']), [
         [1.0],
-        [2.0]
+        [2.0],
       ]);
     });
 
@@ -114,18 +128,22 @@ void main() {
       final client = MockClient((request) async {
         expect(request.url.toString(), 'https://proxy.local/v1/embeddings');
         return http.Response(
-            jsonEncode({
-              'data': [
-                {
-                  'index': 0,
-                  'embedding': [1.0]
-                }
-              ]
-            }),
-            200);
+          jsonEncode({
+            'data': [
+              {
+                'index': 0,
+                'embedding': [1.0],
+              },
+            ],
+          }),
+          200,
+        );
       });
       final provider = OpenAIEmbeddingProvider(
-          apiKey: 'k', baseUrl: 'https://proxy.local/v1', client: client);
+        apiKey: 'k',
+        baseUrl: 'https://proxy.local/v1',
+        client: client,
+      );
       expect(await provider.embed('x'), [1.0]);
     });
 

@@ -40,12 +40,19 @@ class OpenAIEmbeddingProvider extends EmbeddingProvider {
       throw EmbeddingException(response.body, statusCode: response.statusCode);
     }
     final json = jsonDecode(response.body) as Map<String, dynamic>;
-    final data = (json['data'] as List)..sort((a, b) =>
-        ((a as Map)['index'] as int).compareTo((b as Map)['index'] as int));
+    final data =
+        (json['data'] as List)..sort(
+          (a, b) => ((a as Map)['index'] as int).compareTo(
+            (b as Map)['index'] as int,
+          ),
+        );
     return data
-        .map((e) => ((e as Map<String, dynamic>)['embedding'] as List)
-            .map((v) => (v as num).toDouble())
-            .toList())
+        .map(
+          (e) =>
+              ((e as Map<String, dynamic>)['embedding'] as List)
+                  .map((v) => (v as num).toDouble())
+                  .toList(),
+        )
         .toList();
   }
 }

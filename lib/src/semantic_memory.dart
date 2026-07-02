@@ -96,13 +96,17 @@ class SemanticMemory implements MemoryStore {
       filter: {'sessionId': sessionId},
     );
     return results.map((r) {
-      final role = MessageRole.values.byName(r.record.metadata['role'] as String);
+      final role = MessageRole.values.byName(
+        r.record.metadata['role'] as String,
+      );
       final message = switch (role) {
         MessageRole.user => Message.user(r.record.text),
         MessageRole.assistant => Message.assistant(r.record.text),
         MessageRole.system => Message.system(r.record.text),
         MessageRole.tool => Message.tool(
-            r.record.metadata['toolName'] as String? ?? 'tool', r.record.text),
+          r.record.metadata['toolName'] as String? ?? 'tool',
+          r.record.text,
+        ),
       };
       return RecalledMessage(message, r.score);
     }).toList();
@@ -119,19 +123,29 @@ class SemanticMemory implements MemoryStore {
     double minScore = 0.3,
   }) async {
     final history = await base.load(sessionId);
-    final recent = history.length <= recentCount
-        ? history
-        : history.sublist(history.length - recentCount);
+    final recent =
+        history.length <= recentCount
+            ? history
+            : history.sublist(history.length - recentCount);
     final recentSet = recent.map((m) => '${m.role.name}:${m.content}').toSet();
 
-    final recalled = await recall(sessionId, query,
-        topK: relevantCount + recentCount, minScore: minScore);
-    final extra = recalled
-        .where((r) =>
-            !recentSet.contains('${r.message.role.name}:${r.message.content}'))
-        .take(relevantCount)
-        .map((r) => r.message)
-        .toList();
+    final recalled = await recall(
+      sessionId,
+      query,
+      topK: relevantCount + recentCount,
+      minScore: minScore,
+    );
+    final extra =
+        recalled
+            .where(
+              (r) =>
+                  !recentSet.contains(
+                    '${r.message.role.name}:${r.message.content}',
+                  ),
+            )
+            .take(relevantCount)
+            .map((r) => r.message)
+            .toList();
 
     // Keep chronological order: recalled messages are older than the window.
     final ordered = <Message>[];
@@ -149,15 +163,17 @@ class SemanticMemory implements MemoryStore {
     if (!embedRoles.contains(message.role)) return;
     if (message.content.trim().length < minCharsToEmbed) return;
     final embedding = await embedder.embed(message.content);
-    await vectors.add(VectorRecord(
-      id: '$sessionId::${_seq++}::${DateTime.now().microsecondsSinceEpoch}',
-      text: message.content,
-      embedding: embedding,
-      metadata: {
-        'sessionId': sessionId,
-        'role': message.role.name,
-        if (message.toolName != null) 'toolName': message.toolName,
-      },
-    ));
+    await vectors.add(
+      VectorRecord(
+        id: '$sessionId::${_seq++}::${DateTime.now().microsecondsSinceEpoch}',
+        text: message.content,
+        embedding: embedding,
+        metadata: {
+          'sessionId': sessionId,
+          'role': message.role.name,
+          if (message.toolName != null) 'toolName': message.toolName,
+        },
+      ),
+    );
   }
 }

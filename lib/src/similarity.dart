@@ -5,7 +5,8 @@ import 'dart:math' as math;
 double cosineSimilarity(List<double> a, List<double> b) {
   if (a.length != b.length) {
     throw ArgumentError(
-        'Vector dimensions differ: ${a.length} vs ${b.length}.');
+      'Vector dimensions differ: ${a.length} vs ${b.length}.',
+    );
   }
   var dot = 0.0, magA = 0.0, magB = 0.0;
   for (var i = 0; i < a.length; i++) {

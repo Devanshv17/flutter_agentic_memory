@@ -21,14 +21,15 @@ class GeminiEmbeddingProvider extends EmbeddingProvider {
 
   /// Key goes in a header, not the URL, so it never lands in request logs.
   Map<String, String> get _headers => {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey,
-      };
+    'Content-Type': 'application/json',
+    'x-goog-api-key': apiKey,
+  };
 
   @override
   Future<List<double>> embed(String text) async {
     final uri = Uri.parse(
-        'https://generativelanguage.googleapis.com/v1beta/models/$model:embedContent');
+      'https://generativelanguage.googleapis.com/v1beta/models/$model:embedContent',
+    );
     final response = await _client.post(
       uri,
       headers: _headers,
@@ -36,8 +37,8 @@ class GeminiEmbeddingProvider extends EmbeddingProvider {
         'model': 'models/$model',
         'content': {
           'parts': [
-            {'text': text}
-          ]
+            {'text': text},
+          ],
         },
       }),
     );
@@ -53,21 +54,25 @@ class GeminiEmbeddingProvider extends EmbeddingProvider {
   Future<List<List<double>>> embedBatch(List<String> texts) async {
     if (texts.isEmpty) return [];
     final uri = Uri.parse(
-        'https://generativelanguage.googleapis.com/v1beta/models/$model:batchEmbedContents');
+      'https://generativelanguage.googleapis.com/v1beta/models/$model:batchEmbedContents',
+    );
     final response = await _client.post(
       uri,
       headers: _headers,
       body: jsonEncode({
-        'requests': texts
-            .map((t) => {
-                  'model': 'models/$model',
-                  'content': {
-                    'parts': [
-                      {'text': t}
-                    ]
+        'requests':
+            texts
+                .map(
+                  (t) => {
+                    'model': 'models/$model',
+                    'content': {
+                      'parts': [
+                        {'text': t},
+                      ],
+                    },
                   },
-                })
-            .toList(),
+                )
+                .toList(),
       }),
     );
     if (response.statusCode != 200) {
@@ -75,9 +80,12 @@ class GeminiEmbeddingProvider extends EmbeddingProvider {
     }
     final json = jsonDecode(response.body) as Map<String, dynamic>;
     return (json['embeddings'] as List)
-        .map((e) => ((e as Map<String, dynamic>)['values'] as List)
-            .map((v) => (v as num).toDouble())
-            .toList())
+        .map(
+          (e) =>
+              ((e as Map<String, dynamic>)['values'] as List)
+                  .map((v) => (v as num).toDouble())
+                  .toList(),
+        )
         .toList();
   }
 }

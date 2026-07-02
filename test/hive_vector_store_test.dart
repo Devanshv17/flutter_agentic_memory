@@ -20,9 +20,11 @@ void main() {
     await tempDir.delete(recursive: true);
   });
 
-  VectorRecord rec(String id, List<double> e,
-          {Map<String, dynamic> meta = const {}}) =>
-      VectorRecord(id: id, text: id, embedding: e, metadata: meta);
+  VectorRecord rec(
+    String id,
+    List<double> e, {
+    Map<String, dynamic> meta = const {},
+  }) => VectorRecord(id: id, text: id, embedding: e, metadata: meta);
 
   test('add, get, search, delete, count', () async {
     await store.addAll([
